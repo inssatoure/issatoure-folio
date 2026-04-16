@@ -1,8 +1,5 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
+// Portfolio — Issa Toure
+// Based on folio template (MIT License) by Ayush Singh
 
 import { EMAIL, MENULINKS, SOCIAL_LINKS, TYPED_STRINGS } from "../../constants";
 import React, { MutableRefObject, useEffect, useRef } from "react";
@@ -11,6 +8,7 @@ import Image from "next/image";
 import { gsap, Linear } from "gsap";
 import Button, { ButtonTypes } from "../common/button";
 import HeroImage from "./hero-image";
+import { useRouter } from "next/router";
 
 const HERO_STYLES = {
   SECTION:
@@ -22,9 +20,26 @@ const HERO_STYLES = {
   TYPED_SPAN: "text-xl sm:text-2xl md:text-4xl seq",
 };
 
+const HERO_TEXT = {
+  en: {
+    greeting: "Hello 👋🏻",
+    name: "I am Issa Toure",
+    cta: "Let's Talk",
+    cv: "Download CV",
+  },
+  fr: {
+    greeting: "Bonjour 👋🏻",
+    name: "Je suis Issa Toure",
+    cta: "Me contacter",
+    cv: "Télécharger CV",
+  },
+};
+
 const HeroSection = React.memo(() => {
   const typedSpanElement: MutableRefObject<HTMLSpanElement> = useRef(null);
   const targetSection: MutableRefObject<HTMLDivElement> = useRef(null);
+  const { locale } = useRouter();
+  const t = HERO_TEXT[locale as keyof typeof HERO_TEXT] || HERO_TEXT.en;
 
   const initTypeAnimation = (
     typedSpanElement: MutableRefObject<HTMLSpanElement>
@@ -49,14 +64,12 @@ const HeroSection = React.memo(() => {
         { opacity: 0, duration: 0.5, stagger: 0.5 },
         "<"
       );
-
     return revealTl;
   };
 
   useEffect(() => {
     const typed = initTypeAnimation(typedSpanElement);
     initRevealAnimation(targetSection);
-
     return typed.destroy;
   }, [typedSpanElement, targetSection]);
 
@@ -82,8 +95,8 @@ const HeroSection = React.memo(() => {
   const renderHeroContent = (): React.ReactNode => (
     <div className={HERO_STYLES.CONTENT}>
       <div className="md:mb-4 mb-2">
-        <h2 className="text-4xl seq">Hello 👋🏻</h2>
-        <h1 className="text-3xl seq">I am Ayush Singh</h1>
+        <h2 className="text-4xl seq">{t.greeting}</h2>
+        <h1 className="text-3xl seq">{t.name}</h1>
       </div>
       <p className="mb-4">
         <span className={HERO_STYLES.TYPED_SPAN} ref={typedSpanElement}></span>
@@ -93,23 +106,17 @@ const HeroSection = React.memo(() => {
         <Button
           classes="mr-3"
           type={ButtonTypes.OUTLINE}
-          name="Resume"
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-          href="/Ayush_Resume.pdf"
-        ></Button>
+          name={t.cv}
+          otherProps={{ target: "_blank", rel: "noreferrer" }}
+          href={`mailto:${EMAIL}?subject=CV Request — Issa Toure`}
+        />
         <Button
           classes="ml-3"
           type={ButtonTypes.PRIMARY}
-          name="Let's Talk"
-          href={SOCIAL_LINKS.topmate}
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-        ></Button>
+          name={t.cta}
+          href={`mailto:${EMAIL}`}
+          otherProps={{ target: "_blank", rel: "noreferrer" }}
+        />
       </div>
     </div>
   );

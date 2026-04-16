@@ -118,26 +118,26 @@ export const PROJECTS: IProject[] = [
 ];
 
 export const SKILLS = {
-  digitalStrategy: [
-    "ai-business",
-    "digital-transformation",
-    "program-design",
-    "ecommerce",
-    "change-management",
+  frontend: [
+    "next",
+    "react",
+    "javascript",
+    "tailwind",
+    "gsap",
+    "html",
+    "css",
   ],
-  entrepreneurship: [
-    "msme-support",
-    "financial-inclusion",
-    "stakeholder-engagement",
-    "project-management",
-    "coaching",
+  userInterface: [
+    "figma",
+    "illustrator",
+    "photoshop",
+    "aftereffects",
   ],
-  technical: [
-    "meta-tools",
-    "ar-vr",
-    "data-analysis",
-    "lms",
-    "no-code",
+  other: [
+    "git",
+    "webpack",
+    "sass",
+    "lightroom",
   ],
 };
 

@@ -1,14 +1,30 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
+// Portfolio — Issa Toure
+// Based on folio template (MIT License) by Ayush Singh
 
 import { EMAIL, MENULINKS, SOCIAL_LINKS } from "../../constants";
 import Image from "next/image";
 import Button, { ButtonTypes } from "./button";
+import { useRouter } from "next/router";
+
+const FOOTER_TEXT = {
+  en: {
+    connect: "Connect with me on social media.",
+    cv: "Download CV",
+    talk: "Let's Talk",
+    credit: "Designed & Developed by Issa Toure",
+  },
+  fr: {
+    connect: "Retrouvez-moi sur les réseaux sociaux.",
+    cv: "Télécharger CV",
+    talk: "Me contacter",
+    credit: "Conçu & Développé par Issa Toure",
+  },
+};
 
 const Footer = () => {
+  const { locale } = useRouter();
+  const t = FOOTER_TEXT[locale as keyof typeof FOOTER_TEXT] || FOOTER_TEXT.en;
+
   const renderSocialIcons = (): React.ReactNode => {
     return Object.keys(SOCIAL_LINKS).map((el: keyof typeof SOCIAL_LINKS) => (
       <a
@@ -26,33 +42,27 @@ const Footer = () => {
   const renderFooterContent = (): React.ReactNode => (
     <>
       <h1 className="font-medium text-3xl md:text-4xl text-center">
-        Connect with me on social media.
+        {t.connect}
       </h1>
       <div className="flex mt-8">{renderSocialIcons()}</div>
       <div className="flex mt-8">
         <Button
           classes="mr-3"
           type={ButtonTypes.OUTLINE}
-          name="Resume"
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-          href="/Ayush_Resume.pdf"
-        ></Button>
+          name={t.cv}
+          otherProps={{ target: "_blank", rel: "noreferrer" }}
+          href={`mailto:${EMAIL}?subject=CV Request — Issa Toure`}
+        />
         <Button
           classes="ml-3"
           type={ButtonTypes.WHITE}
-          name="Let's Talk"
-          href={SOCIAL_LINKS.topmate}
-          otherProps={{
-            target: "_blank",
-            rel: "noreferrer",
-          }}
-        ></Button>
+          name={t.talk}
+          href={`mailto:${EMAIL}`}
+          otherProps={{ target: "_blank", rel: "noreferrer" }}
+        />
       </div>
       <h2 className="text-center text-sm sm:text-base mt-8">
-        Designed and Developed with ❤️ by Ayush
+        {t.credit}
       </h2>
     </>
   );
