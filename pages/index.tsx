@@ -1,12 +1,10 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
+// Portfolio — Issa Toure
+// Based on folio template (MIT License) by Ayush Singh
 
-import { METADATA } from "../constants";
+import { METADATA, IProject, TimelineNodeV2, PROJECTS, TIMELINE } from "../constants";
 import Head from "next/head";
 import React, { useEffect, useState } from "react";
+import type { GetStaticProps } from "next";
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
@@ -24,6 +22,7 @@ import Footer from "@/components/common/footer";
 import TimelineSection from "@/components/home/timeline";
 import Scripts from "@/components/common/scripts";
 import AboutSection from "@/components/home/about";
+import { getProjects, getTimeline } from "@/lib/sanity";
 
 const DEBOUNCE_TIME = 100;
 
@@ -35,7 +34,38 @@ export interface IDesktop {
   isDesktop: boolean;
 }
 
-export default function Home() {
+interface HomeProps {
+  projects: IProject[];
+  timeline: TimelineNodeV2[];
+}
+
+export const getStaticProps: GetStaticProps<HomeProps> = async () => {
+  try {
+    const [sanityProjects, sanityTimeline] = await Promise.all([
+      getProjects(),
+      getTimeline(),
+    ]);
+
+    return {
+      props: {
+        projects: sanityProjects?.length ? sanityProjects : PROJECTS,
+        timeline: sanityTimeline?.length ? sanityTimeline : TIMELINE,
+      },
+      revalidate: 60, // ISR: re-generate at most once per minute
+    };
+  } catch {
+    // Sanity unavailable — fall back to static constants
+    return {
+      props: {
+        projects: PROJECTS,
+        timeline: TIMELINE,
+      },
+      revalidate: 60,
+    };
+  }
+};
+
+export default function Home({ projects, timeline }: HomeProps) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.config({ nullTargetWarn: false });
 
@@ -81,10 +111,10 @@ export default function Home() {
           {renderBackdrop()}
           <HeroSection />
           <AboutSection />
-          <ProjectsSection isDesktop={isDesktop} />
+          <ProjectsSection isDesktop={isDesktop} projects={projects} />
           <QuoteSection />
           <SkillsSection />
-          <TimelineSection isDesktop={isDesktop} />
+          <TimelineSection isDesktop={isDesktop} timeline={timeline} />
           <CollaborationSection />
           <Footer />
         </main>

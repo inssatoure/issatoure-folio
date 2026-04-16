@@ -1,8 +1,5 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
+// Portfolio — Issa Toure
+// Based on folio template (MIT License) by Ayush Singh
 
 import { MutableRefObject, useEffect, useRef, useState } from "react";
 import {
@@ -28,11 +25,13 @@ const leftBranchX = 13;
 const curveLength = 150;
 const dotSize = 26;
 
-const TimelineSection = ({ isDesktop }: IDesktop) => {
+const TimelineSection = ({ isDesktop, timeline: timelineProp }: IDesktop & { timeline?: TimelineNodeV2[] }) => {
+  const timelineData = timelineProp?.length ? timelineProp : TIMELINE;
+
   const [svgWidth, setSvgWidth] = useState(400);
   const [rightBranchX, setRightBranchX] = useState(109);
 
-  const svgCheckpointItems = TIMELINE.filter(
+  const svgCheckpointItems = timelineData.filter(
     (item) => item.type === NodeTypes.CHECKPOINT && item.shouldDrawLine
   );
 
@@ -329,7 +328,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
   const animateTimeline = (timeline: GSAPTimeline, duration: number): void => {
     let index = 0;
 
-    addNodeRefsToItems(TIMELINE).forEach((item) => {
+    addNodeRefsToItems(timelineData).forEach((item) => {
       const { type } = item;
 
       if (type === NodeTypes.CHECKPOINT && item.shouldDrawLine) {
@@ -355,7 +354,7 @@ const TimelineSection = ({ isDesktop }: IDesktop) => {
     const containerWidth = svgContainer.current.clientWidth;
     setSvgWidth(containerWidth);
 
-    const resultSvgString = generateTimelineSvg(TIMELINE);
+    const resultSvgString = generateTimelineSvg(timelineData);
     timelineSvg.current.innerHTML = resultSvgString;
 
     if (isSmallScreen()) {

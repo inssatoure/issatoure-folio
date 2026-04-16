@@ -1,11 +1,8 @@
-// Copyright Ayush Singh 2021,2022. All Rights Reserved.
-// Project: folio
-// Author contact: https://www.linkedin.com/in/alphaayush/
-// This file is licensed under the MIT License.
-// License text available at https://opensource.org/licenses/MIT
+// Portfolio — Issa Toure
+// Based on folio template (MIT License) by Ayush Singh
 
 import React, { MutableRefObject, useEffect, useRef, useState } from "react";
-import { MENULINKS, PROJECTS } from "../../constants";
+import { IProject, MENULINKS, PROJECTS } from "../../constants";
 import ProjectTile from "../common/project-tile";
 import { gsap, Linear } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
@@ -18,7 +15,8 @@ const PROJECT_STYLES = {
     "tall:mt-12 mt-6 grid grid-flow-col auto-cols-max md:gap-10 gap-6 project-wrapper w-fit seq snap-x scroll-pl-6 snap-mandatory",
 };
 
-const ProjectsSection = ({ isDesktop }: IDesktop) => {
+const ProjectsSection = ({ isDesktop, projects: projectsProp }: IDesktop & { projects?: IProject[] }) => {
+  const projects = projectsProp?.length ? projectsProp : PROJECTS;
   const targetSectionRef: MutableRefObject<HTMLDivElement> = useRef(null);
   const sectionTitleElementRef: MutableRefObject<HTMLDivElement> = useRef(null);
 
@@ -138,7 +136,7 @@ const ProjectsSection = ({ isDesktop }: IDesktop) => {
   );
 
   const renderProjectTiles = (): React.ReactNode =>
-    PROJECTS.map((project) => (
+    projects.map((project) => (
       <ProjectTile
         project={project}
         key={project.name}
